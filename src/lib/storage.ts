@@ -1,5 +1,5 @@
-import type { Equipment, BorrowRequestRecord, LabSettings } from '../types';
-import { defaultEquipmentList, initialLabSettings } from '../data/mockEquipment';
+import type { BorrowRequestRecord, LabSettings } from '../types';
+import { initialLabSettings } from '../data/mockEquipment';
 
 const MAX_HISTORY_ITEMS = 50;
 const STORAGE_KEY = 'LAB_BORROW_HISTORY';
@@ -38,11 +38,6 @@ export const getLabSettings = (): LabSettings => {
   };
 };
 
-// 2. Ambil Katalog Alat Laboratorium
-export const getEquipmentList = async (): Promise<Equipment[]> => {
-  return defaultEquipmentList;
-};
-
 // 3. Catat Permohonan Peminjaman ke Log Riwayat Lokal Browser (Dengan Proteksi Kuota & Sanitasi)
 export const recordBorrowRequest = async (request: BorrowRequestRecord): Promise<string> => {
   try {
@@ -69,5 +64,25 @@ export const recordBorrowRequest = async (request: BorrowRequestRecord): Promise
 // 4. Ambil Riwayat Peminjaman (Log Sesi Terproteksi)
 export const getBorrowHistory = async (): Promise<BorrowRequestRecord[]> => {
   const raw = localStorage.getItem(STORAGE_KEY);
-  return safeParseJSON<BorrowRequestRecord[]>(raw, []);
+  const logs = safeParseJSON<BorrowRequestRecord[]>(raw, []);
+  return Array.isArray(logs) ? logs.filter(log => Array.isArray(log?.items)) : [];
+};
+export const sha256Hex = async (text: string): Promise<string> => {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(text);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+};
+
+/**
+ * 6. Verifikasi Password Log Pinjam terhadap Hash di Environment Variable (VITE_LOG_PASSWORD_HASH)
+ */
+export const verifyLogPassword = async (inputPassword: string): Promise<boolean> => {
+  const expectedHash = (import.meta.env.VITE_LOG_PASSWORD_HASH || '').trim().toLowerCase();
+  if (!expectedHash) {
+    return false;
+  }
+  const inputHash = await sha256Hex(inputPassword.trim());
+  return inputHash === expectedHash;
 };

@@ -23,7 +23,7 @@ export const sanitizePhoneNumber = (phone: string): string => {
 export const sanitizeText = (input: string): string => {
   return input
     .replace(/[<>]/g, '') // Hapus tag HTML
-    .replace(/[\u0000-\u001F\u007F-\u009F]/g, '') // Hapus control characters
+    .replace(/\p{Cc}/gu, '') // Hapus control characters
     .trim();
 };
 
@@ -41,7 +41,7 @@ export const formatWhatsAppMessageText = (
   const cleanMajor = sanitizeText(formData.borrower_major);
   const cleanSupervisor = sanitizeText(formData.supervisor_name || '-');
   const cleanPurpose = sanitizeText(formData.purpose);
-  const cleanNotes = sanitizeText(formData.notes || 'Tidak ada catatan tambahan. Mahasiswa bersedia mematuhi seluruh SOP K3 laboratorium Kesling.');
+  const cleanNotes = sanitizeText(formData.notes || 'Tidak ada catatan tambahan.');
   const cleanBorrowDate = sanitizeText(formData.borrow_date);
   const cleanBorrowTime = sanitizeText(formData.borrow_time || '09:00');
   const cleanReturnDate = sanitizeText(formData.return_date);
@@ -55,12 +55,12 @@ export const formatWhatsAppMessageText = (
     })
     .join('\n');
 
-  return `Yth. Bapak ${settings.admin_name}
+  return `Yth. ${settings.admin_name}
 ${settings.lab_name}
 ${settings.department_name}
 ${settings.campus_name}
 
-Selamat pagi/siang Pak Ade, mohon izin menyampaikan permohonan peminjaman alat laboratorium untuk keperluan praktikum/penelitian dengan rincian sebagai berikut:
+Selamat pagi/siang, mohon izin menyampaikan permohonan peminjaman alat laboratorium untuk keperluan praktikum/penelitian dengan rincian sebagai berikut:
 
 *Identitas Peminjam:*
 - Nama Lengkap: ${cleanName}
@@ -76,10 +76,10 @@ ${formattedItems}
 - Rencana Pengambilan: ${cleanBorrowDate} pukul ${cleanBorrowTime} WIB
 - Rencana Pengembalian: ${cleanReturnDate} pukul ${cleanReturnTime} WIB
 
-*Catatan / Kesanggupan:*
+*Catatan:*
 ${cleanNotes}
 
-Mohon konfirmasi ketersediaan alat dan arahan waktu pengambilan di laboratorium. Terima kasih banyak atas waktu dan bantuannya, Pak.`;
+Mohon konfirmasi ketersediaan alat dan arahan waktu pengambilan di laboratorium. Terima kasih banyak atas waktu dan bantuannya.`;
 };
 
 /**

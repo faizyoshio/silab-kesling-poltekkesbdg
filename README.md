@@ -1,96 +1,36 @@
-# Sistem Informasi Katalog & Peminjaman Alat Laboratorium Terpadu
-### Poltekkes Kemenkes Bandung — Jurusan Kesehatan Lingkungan (Sanitasi)
+# SILAB Kesling
 
-Aplikasi web portal resmi inventarisasi peralatan laboratorium, panduan standar operasional prosedur (SOP K3), dan reservasi peminjaman alat praktikum/riset mahasiswa yang terhubung langsung ke Pranata Laboratorium Pendidikan (PLP) via WhatsApp resmi.
+Katalog referensi dan pengajuan peminjaman alat Jurusan Kesehatan Lingkungan, Poltekkes Kemenkes Bandung. Aplikasi React dan Vite membuat draf pesan WhatsApp. Pengelola laboratorium mengonfirmasi ketersediaan dan jadwal.
 
----
+## Menjalankan aplikasi
 
-## Fitur Utama
+Gunakan Node.js 22.18+ atau 24+. Jalankan `npm ci`, lalu `npm run dev`. Untuk mengecek perubahan gunakan `npm test`, `npm run lint`, dan `npm run build`. Perintah `npm run preview` menyajikan hasil build.
 
-1. **Katalog 20 Alat Laboratorium Kesehatan Lingkungan**:
-   - Foto asli beresolusi tinggi tersimpan secara lokal tanpa dependensi tautan eksternal.
-   - Meliputi 5 pilar keilmuan sanitasi:
-     - *Glassware & Gravimetri* (Labu Erlenmeyer 500 mL, Buret Asam 50 mL, Desikator Kaca 240 mm)
-     - *Kualitas Air & Limbah* (DO Meter Portabel, Turbidimeter 0–1000 NTU, Benchtop pH Meter, Spektrofotometer UV-Vis, Hotplate Magnetic Stirrer)
-     - *Udara, Kebisingan & K3* (Sound Level Meter Tipe 2, Digital Lux Meter, Vane Anemometer, Midget Impinger Gas Sampler)
-     - *Vektor & Mikrobiologi* (Autoclave Vertikal 50 L, Inkubator Bakteriologi 37°C, Digital Colony Counter, Mikroskop Binokuler Olympus CX23, Mesin Thermal Fogging)
-     - *Alat Ukur Sanitasi Lapangan* (Digital Food Core Thermometer, Sanitarian Field Kit, Mikropipet 100–1000 µL)
+Jika diperlukan, salin `.env.example` ke `.env.local` untuk mengganti nama institusi, logo, kontak PLP, dan jam layanan. Cek kembali nomor WhatsApp dan jam layanan bersama PLP sebelum publikasi. Vercel menggunakan variabel yang sama saat build.
 
-2. **Rincian Spesifikasi Teknis Terstandar**:
-   - Setiap alat dilengkapi merk/model (Iwaki Pyrex, Hach, Thermo Scientific, Olympus, Memmert, Testo), rentang ukur, akurasi/resolusi, bahan konstruksi, catu daya, dan metode uji acuan (*SNI*, *Permenkes*, *APHA*, *ISO*).
-   - Memudahkan mahasiswa menyusun rujukan metodologi pada laporan praktikum atau tugas akhir/skripsi.
+## Status katalog
 
-3. **Pengajuan Peminjaman Cepat (1-Klik via WhatsApp)**:
-   - Klik satu tombol pada alat yang diinginkan (misal: **Labu Erlenmeyer 500 mL**), formulir peminjaman otomatis terisi.
-   - Generator otomatis menyusun draf surat permohonan resmi dalam Bahasa Indonesia baku yang santun dan membuka chat WhatsApp PLP (*Ade Kamaludin*) dengan nomor terverifikasi `+62 896-4652-4262`.
-   - Mendukung **Keranjang Peminjaman Multi-Alat** untuk meminjam beberapa instrumen sekaligus dalam 1 permohonan.
+Data awal mengikuti 55 entri referensi pada [SILAB Kesling](https://labkesling-bandung.vercel.app/). Belum ada daftar inventaris atau dokumentasi unit dari PLP. Pengelompokan berdasarkan bidang praktikum. Stok, lokasi fisik, model, ukuran dan prosedur unit tidak dapat disimpulkan dari foto.
 
-4. **Struktur Tim Pengelola & Asisten Laboratorium**:
-   - Menampilkan profil kepala unit, pranata laboratorium pendidikan (PLP), serta asisten mahasiswa berdasarkan divisi laboratorium sanitasi.
+Daftar utama memuat 49 jenis alat. Enam entri berikut tetap dapat dicari melalui bagian “Alat yang perlu dicek ke PLP”. Pemisahan ini merupakan keputusan sementara untuk menghindari tawaran peminjaman yang belum jelas.
 
-5. **Log Sesi Peminjaman Digital**:
-   - Salinan permohonan yang telah diajukan otomatis tersimpan di log sesi browser lokal (`localStorage`) dengan proteksi keamanan kuota memori.
+| Kelompok | Entri yang ditanyakan | Hal yang perlu dikonfirmasi |
+| --- | --- | --- |
+| Workshop | Kit uji kualitas air lapangan, cetakan jamban leher angsa | Unit pengelola dan status peminjaman |
+| Lab Parasitologi | Kit Kato–Katz, perangkat corong Baermann, penghitung manual | Ketersediaan perangkat dan kelengkapan foto |
+| Lab Vektor | Kit uji kerentanan nyamuk | Jenis kit dan dokumentasi unit |
 
-6. **Keamanan & Standar Produksi Ketat**:
-   - Bebas dari kerentanan *Reverse Tabnabbing* / *Open Redirect* pada tautan WhatsApp.
-   - Proteksi *Prototype Pollution* dan *XSS input sanitization*.
-   - Konfigurasi header keamanan produksi (`CSP`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`) via `vercel.json`.
+## Memutakhirkan data
 
----
+1. Edit `src/data/mockEquipment.ts`. Pertahankan ID untuk jenis alat yang sama agar keranjang lama tetap cocok. Gunakan ID baru untuk alat lain.
+2. Cocokkan nama, kategori dan kegunaan dengan daftar dari PLP. Isi `keywords` untuk variasi ejaan. Hapus `inquiryOnly` setelah jenis alat dan kelayakan peminjamannya dikonfirmasi.
+3. Simpan foto di `public/equipment`, lalu isi `image_url` dengan jalur lokal. Gunakan `photo_verified: true` hanya untuk foto unit yang telah dicocokkan oleh pengelola. Cantumkan sumber gambar referensi di `photo_source` jika diketahui.
+4. Periksa kembali pencarian, tampilan foto dan draf peminjaman setelah memperbarui data. Sesuaikan pengujian untuk perubahan status yang disengaja.
 
-## Panduan Instalasi & Menjalankan Lokal
+Foto produk merupakan referensi dari aset proyek dan sumber yang ditautkan di detail alat. Sebagian aset lama tidak mencantumkan sumber atau lisensi. Ganti dengan dokumentasi milik lab atau pastikan izin penggunaannya sebelum publikasi. Foto sampul mikroskop oleh [Chokniti Khongchum di Pexels](https://www.pexels.com/photo/shallow-focus-photography-of-microscope-2280547/).
 
-### Prasyarat
-- Node.js (v18 ke atas disarankan)
-- npm
+## Penyimpanan dan privasi
 
-### Langkah Menjalankan
-```bash
-# 1. Clone repositori ini
-git clone https://github.com/<username>/<nama-repo>.git
-cd <nama-repo>
+Keranjang dan maksimal 50 draf terakhir tersimpan di localStorage perangkat. Pengguna tetap harus mengirim pesan di WhatsApp. Riwayat tidak menyatakan bahwa pesan sudah terkirim atau permohonan disetujui.
 
-# 2. Salin template variabel lingkungan
-cp .env.example .env
-
-# 3. Instal dependensi
-npm install
-
-# 4. Jalankan server pengembangan lokal
-npm run dev
-```
-
-Buka peramban pada alamat lokal: **`http://localhost:5173`**.
-
----
-
-## Variabel Lingkungan (`.env`)
-
-Seluruh identitas laboratorium dan kontak PIC dikelola melalui Environment Variables:
-
-| Variabel | Deskripsi | Default |
-| :--- | :--- | :--- |
-| `VITE_LAB_NAME` | Nama Laboratorium | `Laboratorium Terpadu Kesehatan Lingkungan` |
-| `VITE_CAMPUS_NAME` | Nama Kampus | `Poltekkes Kemenkes Bandung` |
-| `VITE_DEPARTMENT_NAME` | Nama Jurusan | `Jurusan Kesehatan Lingkungan (Sanitasi)` |
-| `VITE_LAB_WHATSAPP_NUMBER` | Nomor WA PLP (format intl) | `6289646524262` |
-| `VITE_ADMIN_NAME` | Nama PLP / Penanggung Jawab | `Ade Kamaludin (PLP)` |
-| `VITE_OPERATING_HOURS` | Jam Operasional Lab | `Senin - Jumat: 08:00 - 16:00 WIB (Kampus Cimahi)` |
-| `VITE_LOGO_URL` | Berkas Logo Kampus | `/logo-poltekkes-bandung.png` |
-
----
-
-## Panduan Deploy ke Vercel
-
-1. Buat repositori baru di GitHub dan lakukan `git push` kode proyek ini.
-2. Buka dashboard [Vercel](https://vercel.com) dan pilih **Add New $\rightarrow$ Project**.
-3. Hubungkan repositori GitHub yang baru dibuat.
-4. Pada kolom **Project Name**, pilih nama domain yang diinginkan, misalnya:
-   - `silab-kesling-poltekkesbdg` (menjadi `silab-kesling-poltekkesbdg.vercel.app`)
-5. Pada bagian **Environment Variables**, masukkan seluruh variabel dari berkas `.env.example`.
-6. Klik tombol **Deploy**. Aplikasi akan otomatis online dan siap diakses.
-
----
-
-## Lisensi & Hak Cipta
-Hak cipta © Jurusan Kesehatan Lingkungan, Poltekkes Kemenkes Bandung. Dikembangkan untuk menunjang kegiatan tridharma perguruan tinggi dan kemudahan praktikum mahasiswa sanitasi.
+Jika `VITE_LOG_PASSWORD_HASH` diisi, tampilan riwayat meminta kata sandi yang cocok dengan SHA-256 tersebut. Tanpa konfigurasi ini, riwayat lokal dapat dibuka di perangkat yang sama. Semua variabel Vite di sisi klien bisa dibaca pengguna. Kunci tampilan ini tidak mengenkripsi data atau menyediakan autentikasi server. Hindari memakai perangkat bersama untuk data pribadi.

@@ -1,16 +1,19 @@
-export type EquipmentCategory = 
-  | 'Semua' 
-  | 'Glassware' 
-  | 'Kualitas Air & Limbah' 
-  | 'Udara, Kebisingan & K3' 
-  | 'Vektor & Mikrobiologi' 
-  | 'Alat Ukur Sanitasi';
+export type EquipmentCategory =
+  | 'Semua'
+  | 'Lab Kimia'
+  | 'Lab Fisika'
+  | 'Lab Mikrobiologi'
+  | 'Lab Vektor'
+  | 'Lab Parasitologi'
+  | 'Workshop';
 
 export interface Equipment {
   id: string;
   name: string;
   slug: string;
-  category: string;
+  keywords?: string;
+  inquiryOnly?: boolean;
+  category: Exclude<EquipmentCategory, 'Semua'>;
   capacity_spec?: string;
   material?: string;
   brand_model?: string;         // Merk & Model Alat
@@ -21,10 +24,12 @@ export interface Equipment {
   function_desc: string;
   sop_notes?: string;
   location?: string;
-  total_stock: number;
-  available_stock: number;
-  status: 'Tersedia' | 'Terbatas' | 'Maintenance';
-  image_url: string;
+  total_stock?: number;
+  available_stock?: number;
+  status: 'Tersedia' | 'Terbatas' | 'Maintenance' | 'Perlu konfirmasi';
+  image_url?: string;
+  photo_source?: string;
+  photo_verified?: boolean;
   created_at?: string;
 }
 
@@ -67,16 +72,4 @@ export interface LabSettings {
   admin_name: string;
   operating_hours: string;
   logo_url: string;
-}
-
-export interface LabAssistant {
-  id: string;
-  name: string;
-  role: string;
-  sub_lab: string;
-  nim_nip: string;
-  shift_schedule: string;
-  phone: string;
-  avatar_url: string;
-  specialization: string;
 }

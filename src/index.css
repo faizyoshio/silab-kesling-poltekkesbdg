@@ -1,8 +1,164 @@
 @import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
 
-@layer base {
-  body {
-    @apply bg-slate-50 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
+
+:root {
+  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  color: #152b3a;
+  background: #fff;
+  --teal: #00766f;
+  --dark: #005953;
+  --line: #dce5e7;
+  --muted: #425965;
+  --soft: #eff6f6;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 80px;
 }
+body:has(dialog[open]) { overflow: hidden }
+[hidden] { display: none !important }
+h1, h2, h3, strong { font-weight: 750 }
+h2 { font-size: 1.6rem; letter-spacing: -.035em; line-height: 1.3 }
+h3 { font-size: 1.1rem; line-height: 1.4; letter-spacing: -.015em }
+p { color: var(--muted); font-size: .93rem; line-height: 1.65 }
+svg { width: 20px; height: 20px; flex: none; stroke-width: 1.85 }
+button, a, select, summary { cursor: pointer; touch-action: manipulation }
+button, a, summary { transition: color .16s, background .16s, border-color .16s, transform .16s }
+button:disabled { opacity: .4; cursor: default }
+:focus-visible { outline: 3px solid #0b96bf; outline-offset: 3px }
+button:active:not(:disabled, .detail), .primary:active { transform: scale(.98) }
+.skip { position: fixed; z-index: 20; top: -100px; left: 1rem; background: white; padding: 12px }
+.skip:focus { top: 10px }
+.wrap { width: min(1200px, 90%); margin-inline: auto }
+.primary, .secondary, .icon, .text-link, .borrow, .actions {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+}
+.primary, .secondary, .icon, .text-link, .borrow {
+  min-height: 44px; border-radius: 10px; font-size: .92rem; font-weight: 680;
+}
+.icon { min-width: 44px; flex-shrink: 0 }
+.icon:hover { background: var(--soft); color: var(--dark) }
+.primary, .secondary { padding: 9px 18px }
+.primary { background: var(--teal); color: white }
+.primary:hover { background: var(--dark) }
+.secondary { border: 1px solid var(--line); color: var(--dark); background: white }
+.secondary:hover { background: var(--soft); border-color: var(--teal) }
+.text-link, .borrow { color: var(--teal) }
+.text-link:hover, .borrow:hover { color: var(--dark); text-decoration: underline; text-underline-offset: 4px }
+.text-link svg, .borrow svg { width: 17px; height: 17px }
+
+.topbar { background: white; position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 0 #16374412 }
+.nav-inner, .nav-inner nav, .brand, .bottom .wrap { display: flex; align-items: center }
+.nav-inner, .bottom .wrap { justify-content: space-between; gap: 12px }
+.nav-inner { height: 80px }
+.brand { gap: 20px; font-weight: 800; font-size: 1.29rem; letter-spacing: -.04em; white-space: nowrap }
+.brand img { width: 157px; height: auto }
+.brand span { padding-left: 20px; border-left: 1px solid #cedcdd }
+.brand b { color: var(--teal); font-weight: 720 }
+.nav-inner nav { gap: clamp(22px, 3vw, 42px); height: 100%; font-size: .94rem; font-weight: 630; color: var(--muted) }
+.nav-inner nav > * { display: grid; align-items: center; height: 100%; position: relative }
+.nav-inner nav > :hover, .current { color: var(--teal) }
+.current::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; border-radius: 4px; background: var(--teal) }
+.bag { padding-inline: 15px }
+.bag strong { min-width: 22px; line-height: 22px; padding-inline: 4px; border-radius: 7px; font-size: .8rem; background: #ffffff30 }
+.menu { display: none }
+
+.hero {
+  position: relative; isolation: isolate; color: white; background: #073f47;
+  background-image: linear-gradient(104deg, #063540, #005956);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0 0 0 42%; z-index: -1;
+  background: linear-gradient(90deg, #04626320, #0d525022), url(/mikroskop.jpg) center 46% / cover;
+  mask-image: linear-gradient(90deg, transparent, #000 63%);
+}
+.hero-inner { padding-block: clamp(44px, 4vw, 64px); animation: intro .44s ease-out }
+@keyframes intro { from { opacity: .5; transform: translateY(6px) } }
+.eyebrow { display: flex; align-items: center; gap: 12px; color: #a6efe0; font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .155em }
+.eyebrow::before { content: ""; display: block; width: 30px; height: 2px; background: #a8e65c }
+.hero h1 { font-size: clamp(2.25rem, 3.55vw, 3.45rem); line-height: 1.16; letter-spacing: -.045em; margin: 12px 0 }
+.hero p { color: #e2f1f1; font-size: 1.06rem }
+.hero form {
+  display: flex; align-items: center; width: min(565px, 56%); margin-top: 27px; gap: 12px; background: white;
+  padding: 6px 6px 6px 19px; border-radius: 13px; color: var(--muted); box-shadow: 0 5px 12px #002c3426;
+}
+.hero form:focus-within { outline: 3px solid #8cdecd }
+.hero form > svg { width: 22px; height: 22px }
+.hero input { flex: 1; min-width: 0; height: 44px; color: #162b36 }
+.hero input:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; border-radius: 5px }
+.hero input::placeholder { color: #637684 }
+.hero input::-webkit-search-cancel-button { display: none }
+.hero form .primary { padding-inline: 26px; font-size: 1rem; border-radius: 9px }
+
+#katalog:focus-visible { outline-offset: -3px }
+.catalog { padding: 30px 0 56px }
+.categories { display: flex; gap: 10px; padding-bottom: 26px; border-bottom: 1px solid var(--line) }
+.categories button {
+  flex: auto; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px;
+  border: 1px solid var(--line); border-radius: 10px; color: #415866; font-size: .925rem; font-weight: 630; white-space: nowrap;
+}
+.categories svg { width: 18px; height: 18px }
+.categories button:hover { background: var(--soft); border-color: #9ccbc9 }
+.categories button[aria-pressed=true] { background: var(--teal); color: white; border-color: var(--teal) }
+.toolbar, .context, .heading { display: flex; align-items: center; gap: 12px }
+.toolbar, .context { justify-content: space-between }
+.toolbar { margin-top: 22px }
+.heading span, .lab { border-radius: 6px; font-size: .78rem; padding: 4px 9px; background: #e4f5f0; color: #006957; font-weight: 690; line-height: 1.45 }
+.heading span { white-space: nowrap; font-size: .86rem; border-radius: 16px; padding-inline: 12px }
+.select-control, .switch { border: 1px solid var(--line); border-radius: 10px; background: white; color: #415362; display: flex; align-items: center }
+.select-control { position: relative }
+.select-control svg { position: absolute; width: 17px; left: 13px; pointer-events: none }
+.select-control svg:last-child { left: auto; right: 10px; width: 15px }
+.select-control select { appearance: none; height: 44px; padding-inline: 39px 34px; border-radius: inherit; min-width: 0; width: 100%; font-size: .88rem; font-weight: 620 }
+.mobile-filter { display: none }
+.switch { padding: 2px }
+.switch .icon { min-width: 44px; min-height: 44px; border-radius: 7px }
+.switch .icon[aria-pressed=true] { color: var(--teal); background: #e1f3ef }
+.context { margin: 0 0 20px }
+.context p { font-size: .88rem }
+.context a { flex: none }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px }
+.card {
+  display: flex; flex-direction: column; min-width: 0; position: relative; isolation: isolate;
+  border: 1px solid var(--line); border-radius: 16px; background: white; overflow: hidden;
+  transition: box-shadow .2s, border-color .2s, transform .2s;
+}
+.card:hover, .card:focus-within { border-color: #aacdca; box-shadow: 0 5px 18px #05292c0d; transform: translateY(-2px) }
+.photo { display: grid; grid-template-rows: minmax(0,1fr); place-items: center; background: #f5f8f9; height: 230px; overflow: hidden; border-radius: 12px; isolation: isolate }
+.photo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; padding: 16px; mix-blend-mode: multiply; transition: transform .28s }
+.photo span { display: grid; justify-items: center; gap: 7px; font-size: .83rem; color: var(--muted) }
+.card:hover img { transform: scale(1.03) }
+.card .photo { height: auto; aspect-ratio: 1.58; border-radius: 0 }
+.card-info { padding: 18px 19px 14px; flex: 1 }
+.lab { display: inline-flex; gap: 6px; align-items: center }
+.lab[data-lab="Lab Fisika"] { background: #e7f1ff; color: #225a99 }
+.lab[data-lab="Lab Mikrobiologi"] { background: #fff1d6; color: #8c500c }
+.lab[data-lab="Lab Parasitologi"] { background: #e3f4fa; color: #136485 }
+.lab[data-lab="Lab Vektor"] { background: #ecf4d9; color: #456718 }
+.lab[data-lab="Workshop"] { background: #ffeadd; color: #99421a }
+.card h3 { margin: 9px 0 6px; font-size: 1.18rem }
+.card p { font-size: .89rem }
+.detail { text-align: left; letter-spacing: inherit }
+.detail::after { content: ""; position: absolute; inset: 0; z-index: 1 }
+.card-actions { margin: 0 19px; padding: 7px 0; border-top: 1px solid #e6edef; display: flex; align-items: center; justify-content: space-between }
+.card-actions button { position: relative; z-index: 2 }
+.add { color: var(--teal); background: var(--soft); min-width: 44px; min-height: 44px }
+.add:hover, .add[data-selected=true] { background: var(--teal); color: white }
+.rows { grid-template-columns: minmax(0,1fr); gap: 12px }
+.rows .card { flex-direction: row; align-items: center; padding: 12px }
+.rows .photo { width: 130px; aspect-ratio: 1.2; border-radius: 10px; flex: none }
+.rows .card-info { padding: 0 18px }
+.rows .card-actions { gap: 20px; border: none; margin: 0 6px }
+.rows h3 { margin: 4px 0 }
+.more { display: flex; margin: 30px auto 0 }
+.inquiries { border-block: 1px solid var(--line); margin-top: 32px }
+.inquiries summary { padding-block: 18px; font-weight: 720 }
+.inquiries button, .mobile-nav > * { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; color: var(--teal); font-weight: 600; text-align: left; gap: 10px }
+.inquiries button:hover, .mobile-nav > :hover { color: var(--dark); text-decoration: underline }
+.empty { text-align: center; display: grid; justify-items: center; gap: 12px; padding: 36px 8px }
+.empty svg { color: var(--teal); height: 32px; width: 32px }
+.bottom { background: #f4f8f8; padding-block: 30px }
+.bottom p { margin-top: 4px }
+.toast { pointer-events: none; position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; color: white; background: #15333b; padding: 14px 20px; border-radius: 12px; width: max-content; max-width: 92%; font-size: .94rem; z-index: 12 }
+.toast svg { color: #8de0cb }
