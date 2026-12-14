@@ -20,8 +20,12 @@ test('Each item has a stable ID and local photo or an explicit inquiry route', (
 test('Search accepts aliases and punctuation but respects lab filters', () => {
   const lookup = (category, query) => findEquipment(catalog, category, query, 'az');
   assert.equal(lookup('Lab Parasitologi', '  Centrifuge ').results[0].id, 'eq-45');
-  assert.equal(lookup('Workshop', 'snei').results[0].id, 'eq-50');
+  assert.equal(lookup('Workshop', 'snei').results.length, 0);
   assert.equal(lookup('Workshop', 'centrifuge').results.length, 0);
+  assert.equal(lookup('Workshop', 'saringan').results[0].id, 'eq-48');
+  assert.equal(lookup('Lab Parasitologi', 'saringan').results.length, 0);
+  assert.equal(catalog.length, 49);
+  assert.ok(catalog.every(item => !['eq-50', 'eq-51', 'eq-52', 'eq-53', 'eq-54', 'eq-55'].includes(item.id)));
   const katz = lookup('Semua', 'Kato-Katz');
   assert.equal(katz.results.length, 0);
   assert.equal(katz.inquiries[0].id, 'eq-46');

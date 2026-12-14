@@ -12,11 +12,10 @@ Jika diperlukan, salin `.env.example` ke `.env.local` untuk mengganti nama insti
 
 Data awal mengikuti 55 entri referensi pada [SILAB Kesling](https://labkesling-bandung.vercel.app/). Belum ada daftar inventaris atau dokumentasi unit dari PLP. Pengelompokan berdasarkan bidang praktikum. Stok, lokasi fisik, model, ukuran dan prosedur unit tidak dapat disimpulkan dari foto.
 
-Daftar utama memuat 49 jenis alat. Enam entri berikut tetap dapat dicari melalui bagian “Alat yang perlu dicek ke PLP”. Pemisahan ini merupakan keputusan sementara untuk menghindari tawaran peminjaman yang belum jelas.
+Enam alat Workshop yang sempat dicantumkan pada katalog sebelumnya telah dihapus. Katalog saat ini memuat 49 entri referensi, termasuk enam entri yang perlu dikonfirmasi kepada PLP sebelum diajukan.
 
 | Kelompok | Entri yang ditanyakan | Hal yang perlu dikonfirmasi |
 | --- | --- | --- |
-| Workshop | Kit uji kualitas air lapangan, cetakan jamban leher angsa | Unit pengelola dan status peminjaman |
 | Lab Parasitologi | Kit Kato–Katz, perangkat corong Baermann, penghitung manual | Ketersediaan perangkat dan kelengkapan foto |
 | Lab Vektor | Kit uji kerentanan nyamuk | Jenis kit dan dokumentasi unit |
 
